@@ -26,17 +26,17 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: wrapper
 
       - name: Build Debug APK
         run: |
-          if [ -x ./gradlew ]; then
-            ./gradlew assembleDebug --no-daemon --stacktrace --info
-          else
-            gradle assembleDebug --no-daemon --stacktrace --info
-          fi
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --continue --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7
         with:
           name: android-apk
           path: android-remote/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

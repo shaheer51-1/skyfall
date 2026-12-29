@@ -1,0 +1,41 @@
+﻿name: Build Freefall Windows and Android Apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: freefall-windows-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: pyinstaller --onefile --windowed --name FreefallWindowsCompanion app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FreefallWindowsCompanion-exe
+          path: freefall-windows-app/dist/FreefallWindowsCompanion.exe
+
+  build-android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: freefall-android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FreefallVoice-apk
+          path: freefall-android-app/app/build/outputs/apk/debug/*.apk

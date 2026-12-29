@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="20dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Freefall Voice Companion" android:textSize="22sp" android:textStyle="bold" android:layout_marginBottom="16dp" />
+    <EditText android:id="@+id/hostInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="PC URL (http://IP:8765)" android:inputType="textUri" android:layout_marginBottom="12dp" />
+    <EditText android:id="@+id/tokenInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="Pairing Token" android:inputType="textNoSuggestions" android:layout_marginBottom="16dp" />
+    <Button android:id="@+id/testButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Test Connection" android:layout_marginBottom="10dp" />
+    <Button android:id="@+id/talkButton" android:layout_width="match_parent" android:layout_height="64dp"
+        android:text="Tap to Speak Command" android:layout_marginBottom="16dp" />
+    <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Status: Not connected" android:textSize="15sp" />
+</LinearLayout>

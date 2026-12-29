@@ -5,6 +5,11 @@ plugins {
 }
 
 android {
+packaging {
+    jniLibs {
+        keepDebugSymbols += setOf("**/*.so")
+    }
+}
     namespace = "com.skyfall.remote"
     compileSdk = 35
 

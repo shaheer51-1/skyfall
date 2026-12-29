@@ -6,40 +6,33 @@ import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 
 class TokenStore(context: Context) {
+
     private val prefs: SharedPreferences by lazy {
-        val appContext = context.applicationContext
-        val masterKey = MasterKey.Builder(appContext)
+        val masterKey = MasterKey.Builder(context)
             .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
             .build()
 
         EncryptedSharedPreferences.create(
-            appContext,
+            context,
             PREFS_NAME,
             masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_GCM,
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )
     }
 
-    fun saveSession(hostUrl: String, token: String) {
-        prefs.edit()
-            .putString(KEY_HOST_URL, hostUrl.trim())
-            .putString(KEY_SESSION_TOKEN, token.trim())
-            .apply()
+    fun saveToken(token: String) {
+        prefs.edit().putString(KEY_PAIR_TOKEN, token).apply()
     }
 
-    fun loadHostUrl(defaultUrl: String = "[http://192.168.1.50:8765](http://192.168.1.50:8765)"): String =
-        prefs.getString(KEY_HOST_URL, defaultUrl) ?: defaultUrl
+    fun getToken(): String? = prefs.getString(KEY_PAIR_TOKEN, null)
 
-    fun loadToken(): String = prefs.getString(KEY_SESSION_TOKEN, "") ?: ""
-
-    fun clearSession() {
-        prefs.edit().remove(KEY_SESSION_TOKEN).apply()
+    fun clearToken() {
+        prefs.edit().remove(KEY_PAIR_TOKEN).apply()
     }
 
-    private companion object {
-        const val PREFS_NAME = "skyfall_secure_prefs"
-        const val KEY_HOST_URL = "host_url"
-        const val KEY_SESSION_TOKEN = "session_token"
+    companion object {
+        private const val PREFS_NAME = "skyfall_secure_tokens"
+        private const val KEY_PAIR_TOKEN = "pair_token"
     }
 }

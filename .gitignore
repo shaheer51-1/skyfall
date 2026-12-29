@@ -1,0 +1,5 @@
+﻿windows-agent/build/
+windows-agent/dist/
+release/
+*.pyc
+__pycache__/

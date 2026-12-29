@@ -11,7 +11,7 @@ private const val KEY_TOKEN = "auth_token"
 private fun appContext(store: TokenStore): Context {
     return try {
         val field = TokenStore::class.java.declaredFields.firstOrNull {
-            android.content.Context::class.java.isAssignableFrom(it.type)
+            Context::class.java.isAssignableFrom(it.type)
         }
         field?.isAccessible = true
         (field?.get(store) as? Context)
@@ -23,9 +23,9 @@ private fun appContext(store: TokenStore): Context {
     }
 }
 
-fun TokenStore.loadHostUrl(): String {
+fun TokenStore.loadHostUrl(defaultValue: String = ""): String {
     val prefs = appContext(this).getSharedPreferences(SKYFALL_PREFS, Context.MODE_PRIVATE)
-    return prefs.getString(KEY_HOST_URL, "") ?: ""
+    return prefs.getString(KEY_HOST_URL, defaultValue) ?: defaultValue
 }
 
 fun TokenStore.loadToken(): String {

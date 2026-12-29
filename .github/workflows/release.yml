@@ -31,8 +31,9 @@ jobs:
 
       - name: Build Debug APK
         run: |
+          ls -la
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --continue --stacktrace
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7

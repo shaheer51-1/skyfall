@@ -28,7 +28,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace --info
+        env:
+                GRADLE_OPTS: "-Xmx3g -XX:MaxMetaspaceSize=1g"
+              run: gradle assembleDebug --no-daemon --stacktrace --info
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7
